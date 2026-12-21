@@ -140,62 +140,6 @@
   cursor: not-allowed;
 }
 
-.divider {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  color: #9ca3af;
-  font-size: 14px;
-  margin: 8px 0;
-}
-
-.divider::before,
-.divider::after {
-  content: '';
-  flex: 1;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.divider:not(:empty)::before {
-  margin-right: 12px;
-}
-
-.divider:not(:empty)::after {
-  margin-left: 12px;
-}
-
-.btn-google {
-  width: 100%;
-  padding: 14px;
-  background: white;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  transition: all 0.2s;
-  color: #374151;
-}
-
-.btn-google:hover:not(:disabled) {
-  border-color: #d1d5db;
-  background: #f9fafb;
-}
-
-.btn-google:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-google svg {
-  width: 20px;
-  height: 20px;
-}
-
 .auth-toggle {
   text-align: center;
   margin-top: 24px;
