@@ -58,7 +58,8 @@ app.use(
     store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }),
     cookie: {
       httpOnly: true,
-      sameSite: isProduction ? 'strict' : 'lax',
+      // Cross-site deployment (Vercel frontend -> Render backend) needs SameSite=None + Secure.
+      sameSite: isProduction ? 'none' : 'lax',
       secure: isProduction,
       maxAge: 1000 * 60 * 60 * 24 * 7,
     },

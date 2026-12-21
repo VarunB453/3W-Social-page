@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { postAPI } from '../services/api';
+import { API_BASE, postAPI } from '../services/api';
 import { useAuth } from './AuthContext';
 
 const PostContext = createContext(null);
@@ -13,7 +13,7 @@ export function PostProvider({ children }) {
   // Subscribe to public real-time feed events (SSE). Reconnect when the
   // logged-in user changes so likedByMe is personalized per session.
   useEffect(() => {
-    const source = new EventSource('/api/events');
+    const source = new EventSource(`${API_BASE}/events`, { withCredentials: true });
 
     source.addEventListener('post:created', (event) => {
       const { post } = JSON.parse(event.data);

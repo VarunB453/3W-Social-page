@@ -1,4 +1,13 @@
-const API_BASE = '/api';
+// In production (Vercel), point directly at the deployed backend via VITE_API_URL.
+// In development, fall back to '/api' so Vite's proxy handles requests.
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+export const API_BASE = API_ORIGIN ? `${API_ORIGIN}/api` : '/api';
+
+export function mediaUrl(path) {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  return API_ORIGIN ? `${API_ORIGIN}${path}` : path;
+}
 
 class ApiError extends Error {
   constructor(message, status) {

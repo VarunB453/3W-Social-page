@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePosts } from '../contexts/PostContext';
+import { mediaUrl } from '../services/api';
 import './Post.css';
 
 function Post({ post }) {
@@ -71,7 +72,7 @@ function Post({ post }) {
 
       {post.imagePath && (
         <div className="post-image">
-          <img src={post.imagePath} alt="Post content" />
+          <img src={mediaUrl(post.imagePath)} alt="Post content" />
         </div>
       )}
 
