@@ -2,7 +2,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import { PostProvider } from './contexts/PostContext';
 import AuthView from './components/AuthView';
 import AppView from './components/AppView';
-import { useAuth } from './contexts/AuthContext';
+import { useAuth } from './contexts/auth-context';
 
 function AppContent() {
   const { user, loading } = useAuth();

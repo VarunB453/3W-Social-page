@@ -3,7 +3,7 @@ import Header from './Header';
 import Compose from './Compose';
 import Feed from './Feed';
 import BottomNav from './BottomNav';
-import { usePosts } from '../contexts/PostContext';
+import { usePosts } from '../contexts/post-context';
 import './AppView.css';
 
 function AppView() {
@@ -11,7 +11,7 @@ function AppView() {
 
   useEffect(() => {
     loadPosts(1);
-  }, []);
+  }, [loadPosts]);
 
   return (
     <div className="app-view">

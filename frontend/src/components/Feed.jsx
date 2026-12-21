@@ -1,4 +1,4 @@
-import { usePosts } from '../contexts/PostContext';
+import { usePosts } from '../contexts/post-context';
 import Post from './Post';
 import './Feed.css';
 

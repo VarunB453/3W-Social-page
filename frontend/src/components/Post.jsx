@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usePosts } from '../contexts/PostContext';
+import { usePosts } from '../contexts/post-context';
 import { mediaUrl } from '../services/api';
 import './Post.css';
 

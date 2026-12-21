@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
-import { useAuth } from '../contexts/AuthContext';
-import { usePosts } from '../contexts/PostContext';
+import { useAuth } from '../contexts/auth-context';
+import { usePosts } from '../contexts/post-context';
 import './Compose.css';
 
 function Compose() {

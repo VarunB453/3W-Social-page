@@ -38,7 +38,7 @@ mini-social-app/
 ## Quick Start
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 22.24.0 (pinned in `.nvmrc` / `.node-version`)
 - MongoDB (local or Atlas). For Atlas, whitelist your current IP.
 
 ### 1. Backend

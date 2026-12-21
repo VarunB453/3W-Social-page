@@ -8,15 +8,25 @@
     "dev": "nodemon server.js",
     "check": "node --check server.js && node --check realtime.js && node --check routes/auth.js && node --check routes/posts.js && node --check models/User.js && node --check models/Post.js && node --check middleware/auth.js && node --check middleware/errorHandler.js && node --check config/db.js"
   },
-  "keywords": ["mongodb", "express", "social", "posts", "likes", "comments"],
+  "keywords": [
+    "mongodb",
+    "express",
+    "social",
+    "posts",
+    "likes",
+    "comments"
+  ],
   "license": "MIT",
+  "engines": {
+    "node": "^22.24.0"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "connect-mongo": "^5.1.0",
+    "connect-mongo": "^6.0.0",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "express-session": "^1.18.0",
-    "mongoose": "^8.4.0",
+    "mongoose": "^9.13.6",
     "multer": "^1.4.5-lts.1"
   },
   "devDependencies": {

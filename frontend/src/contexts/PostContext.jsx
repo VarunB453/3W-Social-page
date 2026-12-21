@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { API_BASE, postAPI } from '../services/api';
-import { useAuth } from './AuthContext';
-
-const PostContext = createContext(null);
+import { PostContext } from './post-context';
+import { useAuth } from './auth-context';
 
 export function PostProvider({ children }) {
   const { user } = useAuth();
@@ -38,7 +37,7 @@ export function PostProvider({ children }) {
     return () => source.close();
   }, [user?.id]);
 
-  async function loadPosts(page = 1) {
+  const loadPosts = useCallback(async (page = 1) => {
     setLoading(true);
     try {
       const data = await postAPI.getPosts(page, 10);
@@ -53,7 +52,7 @@ export function PostProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   async function createPost(formData) {
     const data = await postAPI.createPost(formData);
@@ -101,12 +100,4 @@ export function PostProvider({ children }) {
       {children}
     </PostContext.Provider>
   );
-}
-
-export function usePosts() {
-  const context = useContext(PostContext);
-  if (!context) {
-    throw new Error('usePosts must be used within PostProvider');
-  }
-  return context;
 }
