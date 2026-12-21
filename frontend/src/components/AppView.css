@@ -1,0 +1,25 @@
+.app-view {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto;
+  background: #f3f4f6;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 96px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.app-content {
+  max-width: 430px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 14px 12px;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .app-content {
+    padding: 12px;
+  }
+}
