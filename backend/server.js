@@ -23,6 +23,16 @@ const allowedOrigins = (process.env.FRONTEND_URL || '')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+// Cookies must be SameSite=None + Secure when the frontend is served from a
+// different site (Vercel frontend -> Render backend). Derive it from the
+// configured origins as well as NODE_ENV, so it also works when the host does
+// not set NODE_ENV=production.
+const isLocalOrigin = (origin) =>
+  /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(origin);
+const crossSiteDeployment =
+  isProduction ||
+  allowedOrigins.some((origin) => /^https:\/\//i.test(origin) && !isLocalOrigin(origin));
+
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
@@ -58,9 +68,8 @@ app.use(
     store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }),
     cookie: {
       httpOnly: true,
-      // Cross-site deployment (Vercel frontend -> Render backend) needs SameSite=None + Secure.
-      sameSite: isProduction ? 'none' : 'lax',
-      secure: isProduction,
+      sameSite: crossSiteDeployment ? 'none' : 'lax',
+      secure: crossSiteDeployment,
       maxAge: 1000 * 60 * 60 * 24 * 7,
     },
   })

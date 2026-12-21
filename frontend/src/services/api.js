@@ -1,7 +1,15 @@
-// In production (Vercel), point directly at the deployed backend via VITE_API_URL.
-// In development, fall back to '/api' so Vite's proxy handles requests.
-const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+// In production (Vercel), call the deployed backend directly via VITE_API_URL.
+// In development, use relative URLs so Vite's proxy handles /api and /uploads;
+// that keeps requests same-origin and avoids CORS / third-party cookie issues.
+const API_ORIGIN = import.meta.env.PROD
+  ? (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+  : '';
+
 export const API_BASE = API_ORIGIN ? `${API_ORIGIN}/api` : '/api';
+
+if (import.meta.env.PROD && !API_ORIGIN) {
+  console.error('[api] VITE_API_URL is not set, so API requests will hit the frontend origin instead of the backend.');
+}
 
 export function mediaUrl(path) {
   if (!path) return '';
