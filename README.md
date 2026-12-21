@@ -8,15 +8,14 @@ A real-time mini social network: sign up, share text/image posts, like and comme
 - **Posts** — create text and/or image posts (5MB image limit), newest first, paginated feed.
 - **Likes & comments** — like/unlike (no duplicate likes) and comment on posts; counts update immediately.
 - **Real-time public feed** — Server-Sent Events push new posts, likes, and comments to all open clients without reloads.
-- **Responsive UI** — React + Vite interface with mobile bottom navigation.
+- **Responsive UI** — React (Vite) interface with mobile bottom navigation.
 
 ## Tech Stack
 
 | Side | Stack |
 |------|-------|
-| Backend | Node.js, Express, MongoDB (Mongoose), express-session, connect-mongo, multer, dotenv |
-| Frontend | React 19, Vite 8, Context API, Fetch API, SSE (`EventSource`) |
-
+| Backend | Node.js, Express, MongoDB, express-session, connect-mongo, multer, dotenv |
+| Frontend | React 19, Vite 8, Context API, Fetch API |
 ## Project Structure
 
 ```
@@ -38,8 +37,8 @@ mini-social-app/
 ## Quick Start
 
 ### Prerequisites
-- Node.js 22.24.0 (pinned in `.nvmrc` / `.node-version`)
-- MongoDB (local or Atlas). For Atlas, whitelist your current IP.
+- Node.js 22.24.0
+- MongoDB For Atlas, whitelist your current IP.
 
 ### 1. Backend
 
