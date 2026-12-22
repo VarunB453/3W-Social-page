@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const { requireAuth } = require('../middleware/auth');
+const { signToken } = require('../utils/token');
 
 const router = express.Router();
 
@@ -48,7 +49,7 @@ router.post('/signup', async (req, res, next) => {
     const user = await User.create({ username: String(username).trim(), email, passwordHash });
 
     req.session.userId = user._id;
-    return res.status(201).json({ user: publicUser(user) });
+    return res.status(201).json({ user: publicUser(user), token: signToken(user._id) });
   } catch (error) {
     next(error);
   }
@@ -72,7 +73,7 @@ router.post('/login', async (req, res, next) => {
     }
 
     req.session.userId = user._id;
-    return res.json({ user: publicUser(user) });
+    return res.json({ user: publicUser(user), token: signToken(user._id) });
   } catch (error) {
     next(error);
   }
@@ -86,7 +87,7 @@ router.post('/logout', (req, res) => {
 });
 
 router.get('/me', requireAuth, (req, res) => {
-  res.json({ user: publicUser(req.user) });
+  res.json({ user: publicUser(req.user), token: signToken(req.user._id) });
 });
 
 module.exports = router;

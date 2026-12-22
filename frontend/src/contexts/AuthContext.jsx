@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { authAPI } from '../services/api';
+import { authAPI, setToken } from '../services/api';
 import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }) {
@@ -11,10 +11,16 @@ export function AuthProvider({ children }) {
 
     authAPI.me()
       .then((data) => {
-        if (!cancelled) setUser(data.user);
+        if (!cancelled) {
+          if (data.token) setToken(data.token);
+          setUser(data.user);
+        }
       })
       .catch(() => {
-        if (!cancelled) setUser(null);
+        if (!cancelled) {
+          setToken(null);
+          setUser(null);
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -27,19 +33,25 @@ export function AuthProvider({ children }) {
 
   async function signup(formData) {
     const data = await authAPI.signup(formData);
+    if (data.token) setToken(data.token);
     setUser(data.user);
     return data;
   }
 
   async function login(formData) {
     const data = await authAPI.login(formData);
+    if (data.token) setToken(data.token);
     setUser(data.user);
     return data;
   }
 
   async function logout() {
-    await authAPI.logout();
-    setUser(null);
+    try {
+      await authAPI.logout();
+    } finally {
+      setToken(null);
+      setUser(null);
+    }
   }
 
   return (

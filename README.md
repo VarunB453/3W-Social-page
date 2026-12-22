@@ -4,7 +4,7 @@ A real-time mini social network: sign up, share text/image posts, like and comme
 
 ## Features
 
-- **Auth** — email/password signup, login, logout with session cookies (MongoDB-backed) and bcrypt hashing.
+- **Auth** — email/password signup, login, logout with signed bearer tokens (plus MongoDB-backed session cookies as fallback) and bcrypt hashing.
 - **Posts** — create text and/or image posts (5MB image limit), newest first, paginated feed.
 - **Likes & comments** — like/unlike (no duplicate likes) and comment on posts; counts update immediately.
 - **Real-time public feed** — Server-Sent Events push new posts, likes, and comments to all open clients without reloads.
