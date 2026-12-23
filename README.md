@@ -109,7 +109,7 @@ Post create/like/comment endpoints require an authenticated session.
 
 Exactly two MongoDB collections:
 - **users** — `username`, `email` (unique), `passwordHash`, `createdAt`
-- **posts** — `author`, `authorUsername`, `text`, `imagePath`, `likes[]`, embedded `comments[]`, `createdAt`
+- **posts** — `author`, `authorUsername`, `text`, legacy `imagePath`, inline `imageData` (binary) + `imageMime`, `likes[]`, embedded `comments[]`, `createdAt`
 
 ## Testing
 
@@ -123,7 +123,8 @@ Open two browsers/profiles as different users to verify real-time feed updates.
 
 ## Notes
 
-- Uploads are served from `/uploads` (cached 7 days).
+- Uploaded images are stored inside the post document in MongoDB and returned as base64 `data:` URLs, so they persist across restarts/redeploys on hosts with ephemeral filesystems. The 5MB upload limit keeps each document under MongoDB's 16MB limit. Legacy `/uploads` files are still served if present.
+- Note: embedding images makes feed responses larger than serving image files from object storage.
 - `FRONTEND_URL` supports comma-separated origins for multiple deployments.
 - In development, frontend requests go through Vite's `/api` and `/uploads` proxy to avoid CORS/cookie issues.
 

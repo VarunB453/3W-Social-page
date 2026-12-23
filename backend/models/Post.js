@@ -14,7 +14,13 @@ const postSchema = new mongoose.Schema(
     author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     authorUsername: { type: String, required: true, trim: true, index: true },
     text: { type: String, default: '', trim: true, maxlength: 2000 },
+    // Legacy path for posts created before images were stored in the document.
     imagePath: { type: String, default: '' },
+    // Image bytes stored inline so they survive ephemeral hosting filesystems.
+    // Raw bytes are kept in MongoDB (BSON binary); the API exposes them as a
+    // base64 data URL in `imagePath`.
+    imageData: { type: Buffer, default: null },
+    imageMime: { type: String, default: '' },
     likes: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
     comments: [commentSchema],
   },
@@ -29,10 +35,15 @@ postSchema.methods.toFeedJSON = function toFeedJSON(currentUserId) {
     ? this.likes.some((id) => id.toString() === currentUserId.toString())
     : false;
 
+  let imagePath = this.imagePath || '';
+  if (this.imageData && this.imageData.length > 0) {
+    imagePath = `data:${this.imageMime || 'image/jpeg'};base64,${this.imageData.toString('base64')}`;
+  }
+
   return {
     id: this._id,
     text: this.text,
-    imagePath: this.imagePath,
+    imagePath,
     author: {
       id: this.author,
       username: this.authorUsername,

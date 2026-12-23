@@ -1,6 +1,4 @@
 const express = require('express');
-const path = require('path');
-const fs = require('fs');
 const multer = require('multer');
 const Post = require('../models/Post');
 const { requireAuth } = require('../middleware/auth');
@@ -8,21 +6,11 @@ const { broadcastPost } = require('../realtime');
 
 const router = express.Router();
 
-const uploadDir = path.join(__dirname, '..', 'uploads');
-fs.mkdirSync(uploadDir, { recursive: true });
-
-const storage = multer.diskStorage({
-  destination(_req, _file, cb) {
-    cb(null, uploadDir);
-  },
-  filename(_req, file, cb) {
-    const ext = path.extname(file.originalname).toLowerCase();
-    cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`);
-  },
-});
-
+// Keep uploads in memory and store the bytes in the post document itself.
+// Hosted filesystems (e.g. Render) are ephemeral, so files written to local
+// disk disappear on restart/redeploy while MongoDB rows survive.
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter(_req, file, cb) {
     if (!file.mimetype.startsWith('image/')) {
@@ -56,10 +44,9 @@ router.get('/', async (req, res, next) => {
 router.post('/', requireAuth, upload.single('image'), async (req, res, next) => {
   try {
     const text = String(req.body.text || '').trim();
-    const imagePath = req.file ? `/uploads/${req.file.filename}` : '';
+    const hasImage = Boolean(req.file);
 
-    if (!text && !imagePath) {
-      if (req.file) fs.unlink(path.join(uploadDir, req.file.filename), () => {});
+    if (!text && !hasImage) {
       return res.status(400).json({ message: 'Provide text, an image, or both' });
     }
 
@@ -67,13 +54,13 @@ router.post('/', requireAuth, upload.single('image'), async (req, res, next) => 
       author: req.user._id,
       authorUsername: req.user.username,
       text,
-      imagePath,
+      imageData: hasImage ? req.file.buffer : null,
+      imageMime: hasImage ? req.file.mimetype : '',
     });
 
     broadcastPost('post:created', post);
     res.status(201).json({ post: post.toFeedJSON(req.user._id) });
   } catch (error) {
-    if (req.file) fs.unlink(path.join(uploadDir, req.file.filename), () => {});
     next(error);
   }
 });

@@ -35,7 +35,7 @@ export function setToken(token) {
 
 export function mediaUrl(path) {
   if (!path) return '';
-  if (/^https?:\/\//i.test(path)) return path;
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
   return API_ORIGIN ? `${API_ORIGIN}${path}` : path;
 }
 
